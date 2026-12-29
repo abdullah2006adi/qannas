@@ -58,6 +58,7 @@ hb = t[t.index('<div id="hud">'):t.index('<div id="rotate">')]
 page = rd(f'{H}/src/page.html').replace('/*__CSS__*/', css).replace('<!--HUD-->', hb).replace('__VER__', ver)
 shutil.rmtree(OUT, ignore_errors=True); os.makedirs(f'{OUT}/assets')
 for f in os.listdir(f'{H}/assets'): shutil.copy(f'{H}/assets/{f}', f'{OUT}/assets/{f}')
+shutil.copytree(f'{H}/icons', f'{OUT}/icons'); shutil.copy(f'{H}/src/manifest.webmanifest', f'{OUT}/manifest.webmanifest')
 shutil.copy(f'{H}/../saha/build/three.bundle.min.js', f'{OUT}/three.js')
 open(f'{OUT}/game.js', 'w', encoding='utf-8').write(js); open(f'{OUT}/index.html', 'w', encoding='utf-8').write(page)
 print('built', ver, {f: round(os.path.getsize(os.path.join(d, f)) / 1024) for d, _, fs in os.walk(OUT) for f in fs})
